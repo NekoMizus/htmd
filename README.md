@@ -31,13 +31,14 @@ python htmd.py -t style-guide.template.html \
 ```text
 python htmd.py [INPUT] [-o OUTPUT]
 python htmd.py -t TEMPLATE NAME=MARKDOWN_FILE [NAME=MARKDOWN_FILE ...] [-o OUTPUT]
+python htmd.py -t TEMPLATE [-o OUTPUT]
 python htmd.py --help
 ```
 
 | Argument | Behavior |
 | --- | --- |
 | `INPUT` | Render one Markdown file. Pass `-` or omit the input to read from standard input. |
-| `-t TEMPLATE`, `--template TEMPLATE` | Use an HTML file containing one or more `{% block NAME %}` placeholders and optional `{% title %}` and `{% meta KEY %}` markers. |
+| `-t TEMPLATE`, `--template TEMPLATE` | Use an HTML file with block or directory markers. Title and metadata markers are optional. |
 | `NAME=MARKDOWN_FILE` | Fill a template block with rendered Markdown. Use `NAME=-` to read one block from standard input. |
 | `-o OUTPUT`, `--output OUTPUT` | Write to the given file, replacing it if it exists. Omit this option to write to standard output. |
 | `-h`, `--help` | Show the command usage and options. |
@@ -93,6 +94,22 @@ description: Setup and release notes for the project.
 htmd renders the Markdown body and consumes the front matter. In an HTML template, use `{% meta KEY %}` to insert a top-level value, for example `<meta name="description" content="{% meta description %}">`. Template values are HTML-escaped. Missing, null, and collection values produce empty text.
 
 Both title and metadata come from the first Markdown file on the command line. Standard input supplies them when it is the only source. With standard input and no front matter title, `{% title %}` is empty.
+
+### Directory listings
+
+Use `{% directory PATH [KEY[:asc|:desc]] [COUNT] %}` to generate an HTML list of links to Markdown pages. For example, put this in a blog index template to show up to five posts, newest first.
+
+```html
+{% directory blog date %}
+```
+
+Give each post a front matter date such as `date: 2026-12-10`. A sort key by itself defaults to descending order. Use `date:asc` for oldest first. Both sort directions are case-insensitive. Omit the sort key for alphabetical filename order. Missing or unsupported sort values go last, and ties use filename order.
+
+The count defaults to five. Use a whole number such as `10` or `count=10`, with or without a sort key. The brackets in the syntax above indicate optional arguments.
+
+Directory paths are relative to the working directory. Quote a path containing spaces. htmd lists the `.md` and `.markdown` files directly in the directory and uses each page's front matter title or formatted filename for the link text.
+
+The links point to the matching `.html` files next to those Markdown sources. They are relative to the output file's directory, or to the working directory when writing to standard output. Render the linked pages separately. A template containing only a directory listing needs no block assignments.
 
 ## Markdown syntax
 

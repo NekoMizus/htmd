@@ -55,6 +55,21 @@ The front matter stays out of the rendered Markdown body. With the template abov
 
 The first Markdown file on the command line supplies metadata for the page. If standard input is the only source, it supplies the metadata. Missing fields render as empty text in `{% meta KEY %}` markers.
 
+### Directory listings
+
+Add a `date` field to each blog post's front matter, for example `date: 2026-12-10`. Add this marker to an HTML template to list the five most recent posts.
+
+```html
+<section>
+  <h2>Recent posts</h2>
+  {% directory blog date %}
+</section>
+```
+
+The marker produces a `<ul>` of links. `date` sorts newest first by default, and `date:asc` shows the oldest posts first. To show ten, add `count=10` or just `10`. `{% directory blog %}` lists up to five pages in filename order. Quote directory paths with spaces, for example `{% directory "my blog" date %}`.
+
+The directory is relative to where you run htmd. A post at `blog/first_post.md` links to `blog/first_post.html` from a root-level `index.html`. Render the post's HTML separately. The link uses the post's front matter title when present and `first post` otherwise.
+
 ## Standard Markdown {#standard-markdown}
 
 ### Headings and paragraphs
