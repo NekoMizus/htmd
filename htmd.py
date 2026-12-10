@@ -62,7 +62,7 @@ def render_template(template_path, assignments, markdown, parser):
 
     blocks = {name: markdown.render(read_markdown(path)) for name, path in sources.items()}
     title = next((Path(path).stem for path in sources.values() if path != "-"), "")
-    title = escape(title)
+    title = escape(title.replace("_", " "))
     return TEMPLATE_MARKER.sub(lambda match: title if match[1] is None else blocks[match[1]], template)
 
 

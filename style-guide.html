@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Markdown style guide · htmd</title>
+  <title>STYLE GUIDE · htmd</title>
   <style>
     :root {
       color-scheme: light;
@@ -225,7 +225,7 @@
 &lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
   &lt;meta charset=&quot;utf-8&quot;&gt;
-  &lt;title&gt;Project notes&lt;/title&gt;
+  &lt;title&gt;{% title %} - My Site&lt;/title&gt;
 &lt;/head&gt;
 &lt;body&gt;
   &lt;main&gt;{% block main %}&lt;/main&gt;
@@ -235,8 +235,9 @@
 </code></pre>
 <p>Assign a Markdown file to each block using <code>name=markdownfile</code>.</p>
 <pre><code class="language-sh">.venv/bin/python htmd.py --template layout.html \
-  main=article.md sidebar=links.md -o page.html
+  main=project_notes.md sidebar=links.md -o page.html
 </code></pre>
+<p>The example renders <code>&lt;title&gt;project notes - My Site&lt;/title&gt;</code>. The <code>{% title %}</code> marker uses the first Markdown filename on the command line, drops its extension, and replaces underscores with spaces. Keep the site name and separator as literal template text, or use <code>&lt;title&gt;{% title %}&lt;/title&gt;</code> for the page title alone.</p>
 <p>Block names are case-sensitive and can contain letters, digits, underscores, and hyphens. Every named placeholder needs an assignment. If a placeholder appears more than once, the same rendered HTML fills each occurrence. Use <code>name=-</code> to read one block from standard input. Omit <code>-o</code> to write the rendered page to standard output.</p>
 <h2 id="standard-markdown">Standard Markdown</h2>
 <h3>Headings and paragraphs</h3>

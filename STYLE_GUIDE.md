@@ -18,7 +18,7 @@ Use `--template` (or `-t`) to fill an HTML layout with one or more Markdown file
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Project notes</title>
+  <title>{% title %} - My Site</title>
 </head>
 <body>
   <main>{% block main %}</main>
@@ -31,8 +31,10 @@ Assign a Markdown file to each block using `name=markdownfile`.
 
 ```sh
 .venv/bin/python htmd.py --template layout.html \
-  main=article.md sidebar=links.md -o page.html
+  main=project_notes.md sidebar=links.md -o page.html
 ```
+
+The example renders `<title>project notes - My Site</title>`. The `{% title %}` marker uses the first Markdown filename on the command line, drops its extension, and replaces underscores with spaces. Keep the site name and separator as literal template text, or use `<title>{% title %}</title>` for the page title alone.
 
 Block names are case-sensitive and can contain letters, digits, underscores, and hyphens. Every named placeholder needs an assignment. If a placeholder appears more than once, the same rendered HTML fills each occurrence. Use `name=-` to read one block from standard input. Omit `-o` to write the rendered page to standard output.
 
