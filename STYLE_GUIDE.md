@@ -1,14 +1,15 @@
 # Markdown style guide
 
-`md2html.py` renders CommonMark and adds syntax for HTML IDs and classes. To render this guide, run these commands from the project directory.
+`htmd.py` renders CommonMark and adds syntax for HTML IDs and classes. To render this guide with the included template, run these commands from the project directory.
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python md2html.py STYLE_GUIDE.md -o style-guide.html
+.venv/bin/python htmd.py --template style-guide.template.html \
+  guide=STYLE_GUIDE.md -o style-guide.html
 ```
 
-## HTML templates
+## HTML templates {#html-templates}
 
 Use `--template` (or `-t`) to fill an HTML layout with one or more Markdown files. Put a `{% block name %}` placeholder wherever the rendered HTML should appear. For example, save this layout as `layout.html`.
 
@@ -29,13 +30,13 @@ Use `--template` (or `-t`) to fill an HTML layout with one or more Markdown file
 Assign a Markdown file to each block using `name=markdownfile`.
 
 ```sh
-.venv/bin/python md2html.py --template layout.html \
+.venv/bin/python htmd.py --template layout.html \
   main=article.md sidebar=links.md -o page.html
 ```
 
 Block names are case-sensitive and can contain letters, digits, underscores, and hyphens. Every named placeholder needs an assignment. If a placeholder appears more than once, the same rendered HTML fills each occurrence. Use `name=-` to read one block from standard input. Omit `-o` to write the rendered page to standard output.
 
-## Standard Markdown
+## Standard Markdown {#standard-markdown}
 
 ### Headings and paragraphs
 
@@ -94,7 +95,7 @@ print("Hello, world!")
 ```
 ````
 
-## Custom IDs and classes
+## Custom IDs and classes {#custom-ids-and-classes}
 
 Write `{#name}` for an ID and `{.name}` for a class. Combine them as `{#name .first-class .second-class}`. Use a unique ID for each target and reuse classes for elements that share a style. Use letters, digits, hyphens, and underscores in names, and start with a letter for straightforward CSS selectors.
 
@@ -141,7 +142,7 @@ Place the braces directly after a link, image, or inline code span. Wrap other t
 ```markdown
 [Read the docs](https://example.com/docs){.button}
 ![A fox sleeping under a tree](images/fox.jpg){.thumbnail}
-Run `md2html.py`{.command} for [**quick** results]{.highlight}.
+Run `htmd.py`{.command} for [**quick** results]{.highlight}.
 ```
 
 ```html

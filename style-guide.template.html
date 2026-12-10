@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Markdown style guide · htmd</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #faf8f2;
+      --ink: #242923;
+      --muted: #505c50;
+      --accent: #365c43;
+      --line: #d9ddd1;
+      --code: #edf0e7;
+      --mono: ui-monospace, "Cascadia Code", Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1.0625rem / 1.7 system-ui, sans-serif;
+    }
+
+    .frame {
+      width: min(100% - clamp(2rem, 8vw, 7rem), 68rem);
+      margin-inline: auto;
+    }
+
+    .masthead {
+      border-block-end: 1px solid var(--line);
+    }
+
+    .masthead .frame {
+      display: flex;
+      align-items: center;
+      min-height: 4rem;
+    }
+
+    .wordmark {
+      color: var(--accent);
+      font: 700 1.25rem / 1 var(--mono);
+      letter-spacing: -.06em;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 12rem minmax(0, 1fr);
+      gap: clamp(2rem, 7vw, 6rem);
+      padding-block: clamp(2.5rem, 6vw, 5rem) 5rem;
+    }
+
+    .contents {
+      position: sticky;
+      top: 2rem;
+      align-self: start;
+      border-block-start: 2px solid var(--accent);
+      padding-block-start: .875rem;
+    }
+
+    .contents-title {
+      margin: 0 0 .75rem;
+      color: var(--muted);
+      font: 700 .75rem / 1.4 var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .contents ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .contents li + li { margin-block-start: .25rem; }
+
+    .contents a {
+      display: block;
+      padding: .375rem 0;
+      color: var(--ink);
+      font-size: .9375rem;
+      text-decoration-color: transparent;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: .08em;
+      text-underline-offset: .2em;
+    }
+
+    .contents a:hover, .contents a:focus-visible {
+      color: var(--accent);
+      text-decoration-color: currentColor;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    main {
+      min-width: 0;
+      max-width: 72ch;
+      overflow-wrap: anywhere;
+    }
+
+    main h1, main h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.1;
+      letter-spacing: -.035em;
+    }
+
+    main h1 {
+      margin: 0 0 1.25rem;
+      font-size: clamp(2.625rem, 5.5vw, 4.5rem);
+      font-weight: 400;
+    }
+
+    main h1 + p {
+      color: var(--muted);
+      font-size: clamp(1.0625rem, 2vw, 1.1875rem);
+    }
+
+    main h2 {
+      margin: 3rem 0 1rem;
+      border-block-start: 1px solid var(--line);
+      padding-block-start: 1.5rem;
+      font-size: clamp(1.875rem, 4vw, 2.5rem);
+      font-weight: 400;
+      scroll-margin-block-start: 1rem;
+    }
+
+    main h3 {
+      margin: 2rem 0 .625rem;
+      font-size: 1.1875rem;
+      line-height: 1.35;
+    }
+
+    main p { margin: 0 0 1rem; }
+
+    code { font-family: var(--mono); }
+
+    :not(pre) > code {
+      padding: .12em .32em;
+      border-radius: .25rem;
+      background: var(--code);
+      color: var(--accent);
+      font-size: .875em;
+      box-decoration-break: clone;
+    }
+
+    pre {
+      overflow-x: auto;
+      margin: 1rem 0 1.375rem;
+      border: 1px solid var(--line);
+      border-inline-start: 3px solid var(--accent);
+      border-radius: .375rem;
+      padding: .875rem clamp(.875rem, 2.5vw, 1.375rem);
+      background: var(--code);
+      font: .875rem / 1.65 var(--mono);
+      tab-size: 2;
+    }
+
+    @media (max-width: 46rem) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+        padding-block-start: 1.5rem;
+      }
+
+      .contents {
+        position: static;
+        border-block-start: 0;
+        border-block-end: 1px solid var(--line);
+        padding-block: 0 .75rem;
+      }
+
+      .contents-title { margin-block-end: .25rem; }
+
+      .contents ul {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 1.25rem;
+      }
+
+      .contents li + li { margin-block-start: 0; }
+
+      pre { white-space: pre-wrap; }
+    }
+
+    @media (max-height: 23rem) {
+      .contents { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame">
+      <span class="wordmark">htmd</span>
+    </div>
+  </header>
+  <div class="frame layout">
+    <nav class="contents" aria-labelledby="contents-title">
+      <p class="contents-title" id="contents-title">On this page</p>
+      <ul>
+        <li><a href="#html-templates">HTML templates</a></li>
+        <li><a href="#standard-markdown">Standard Markdown</a></li>
+        <li><a href="#custom-ids-and-classes">Custom IDs and classes</a></li>
+      </ul>
+    </nav>
+    <main>
+      {% block guide %}
+    </main>
+  </div>
+</body>
+</html>
