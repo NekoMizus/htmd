@@ -34,9 +34,26 @@ Assign a Markdown file to each block using `name=markdownfile`.
   main=project_notes.md sidebar=links.md -o page.html
 ```
 
-The example renders `<title>project notes - My Site</title>`. The `{% title %}` marker uses the first Markdown filename on the command line, drops its extension, and replaces underscores with spaces. Keep the site name and separator as literal template text, or use `<title>{% title %}</title>` for the page title alone.
+Without a front matter title, the example renders `<title>project notes - My Site</title>`. The filename fallback drops the extension and replaces underscores with spaces. Keep the site name and separator as literal template text, or use `<title>{% title %}</title>` for the page title alone.
 
 Block names are case-sensitive and can contain letters, digits, underscores, and hyphens. Every named placeholder needs an assignment. If a placeholder appears more than once, the same rendered HTML fills each occurrence. Use `name=-` to read one block from standard input. Omit `-o` to write the rendered page to standard output.
+
+### YAML front matter
+
+Place a YAML mapping between `---` lines at the start of a Markdown file. For example, `project_notes.md` can begin with this metadata.
+
+```markdown
+---
+title: Project Notes
+description: Setup and release notes for the project.
+---
+
+# Setup
+```
+
+The front matter stays out of the rendered Markdown body. With the template above, the `title` field gives `<title>Project Notes - My Site</title>`. Add `<meta name="description" content="{% meta description %}">` to the template to use the description.
+
+The first Markdown file on the command line supplies metadata for the page. If standard input is the only source, it supplies the metadata. Missing fields render as empty text in `{% meta KEY %}` markers.
 
 ## Standard Markdown {#standard-markdown}
 

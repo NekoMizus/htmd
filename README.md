@@ -37,7 +37,7 @@ python htmd.py --help
 | Argument | Behavior |
 | --- | --- |
 | `INPUT` | Render one Markdown file. Pass `-` or omit the input to read from standard input. |
-| `-t TEMPLATE`, `--template TEMPLATE` | Use an HTML file containing one or more `{% block NAME %}` placeholders and an optional `{% title %}` marker. |
+| `-t TEMPLATE`, `--template TEMPLATE` | Use an HTML file containing one or more `{% block NAME %}` placeholders and optional `{% title %}` and `{% meta KEY %}` markers. |
 | `NAME=MARKDOWN_FILE` | Fill a template block with rendered Markdown. Use `NAME=-` to read one block from standard input. |
 | `-o OUTPUT`, `--output OUTPUT` | Write to the given file, replacing it if it exists. Omit this option to write to standard output. |
 | `-h`, `--help` | Show the command usage and options. |
@@ -75,9 +75,24 @@ python htmd.py -t layout.html article=notes.md related=related.md -o page.html
 
 Give each distinct block exactly one assignment. Repeated placeholders reuse the same rendered HTML. Names are case-sensitive and may contain letters, digits, underscores, and hyphens. Quote the entire assignment if its path contains spaces, for example `"article=Project notes.md"`.
 
-`{% title %}` uses the first Markdown filename on the command line, drops its extension, and replaces underscores with spaces. For example, `project_notes.md` gives `project notes`. Add a site name as literal text in the template, as shown above, or use `<title>{% title %}</title>` for the page title alone.
+`{% title %}` uses the front matter's `title` when it contains text. Otherwise, it uses the first Markdown filename on the command line, drops its extension, and replaces underscores with spaces. For example, `project_notes.md` gives `project notes`. Add a site name as literal text in the template, as shown above, or use `<title>{% title %}</title>` for the page title alone.
 
-Standard input assignments are skipped when choosing the title. If the template reads only from standard input, the marker becomes empty and any surrounding template text stays in place.
+### YAML front matter
+
+Put an optional YAML mapping between `---` lines at the very start of a Markdown document.
+
+```markdown
+---
+title: Project notes
+description: Setup and release notes for the project.
+---
+
+# Setup
+```
+
+htmd renders the Markdown body and consumes the front matter. In an HTML template, use `{% meta KEY %}` to insert a top-level value, for example `<meta name="description" content="{% meta description %}">`. Template values are HTML-escaped. Missing, null, and collection values produce empty text.
+
+Both title and metadata come from the first Markdown file on the command line. Standard input supplies them when it is the only source. With standard input and no front matter title, `{% title %}` is empty.
 
 ## Markdown syntax
 
