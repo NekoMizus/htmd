@@ -57,7 +57,7 @@ Save the following as `layout.html`.
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Project notes</title>
+  <title>{% title %}</title>
 </head>
 <body>
   <main>{% block article %}</main>
@@ -74,6 +74,8 @@ python htmd.py -t layout.html article=notes.md related=related.md -o page.html
 ```
 
 Give each distinct block exactly one assignment. Repeated placeholders reuse the same rendered HTML. Names are case-sensitive and may contain letters, digits, underscores, and hyphens. Quote the entire assignment if its path contains spaces, for example `"article=Project notes.md"`.
+
+`{% title %}` inserts the first Markdown filename on the command line with its extension removed. The example above renders `<title>notes</title>`. Standard input assignments are skipped when choosing the title. If the template reads only from standard input, the title is empty.
 
 ## Markdown syntax
 

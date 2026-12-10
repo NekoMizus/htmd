@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import argparse
+from html import escape
 from pathlib import Path
 import re
 import sys
@@ -9,7 +10,7 @@ HEADING_ATTRIBUTES = re.compile(
     r"[ \t]+\{[ \t]*([#.][A-Za-z0-9_-]+(?:[ \t]+[#.][A-Za-z0-9_-]+)*)[ \t]*\}\Z"
 )
 BLOCK_NAME = r"[A-Za-z0-9_-]+"
-TEMPLATE_BLOCK = re.compile(rf"\{{%\s*block\s+({BLOCK_NAME})\s*%\}}")
+TEMPLATE_MARKER = re.compile(rf"\{{%\s*(?:block\s+({BLOCK_NAME})|title)\s*%\}}")
 
 
 def heading_attributes(state):
@@ -49,7 +50,7 @@ def render_template(template_path, assignments, markdown, parser):
         parser.error("only one template block can read from stdin")
 
     template = template_path.read_text(encoding="utf-8")
-    names = set(TEMPLATE_BLOCK.findall(template))
+    names = set(TEMPLATE_MARKER.findall(template)) - {""}
     if not names:
         parser.error(f"template {str(template_path)!r} has no {{% block NAME %}} placeholders")
     missing = names - sources.keys()
@@ -60,7 +61,9 @@ def render_template(template_path, assignments, markdown, parser):
         parser.error(f"unknown template blocks: {', '.join(sorted(unknown))}")
 
     blocks = {name: markdown.render(read_markdown(path)) for name, path in sources.items()}
-    return TEMPLATE_BLOCK.sub(lambda match: blocks[match[1]], template)
+    title = next((Path(path).stem for path in sources.values() if path != "-"), "")
+    title = escape(title)
+    return TEMPLATE_MARKER.sub(lambda match: title if match[1] is None else blocks[match[1]], template)
 
 
 def main():
@@ -72,7 +75,10 @@ def main():
         "inputs", nargs="*", metavar="INPUT",
         help="Markdown file (default: stdin), or NAME=MARKDOWN_FILE assignments with --template",
     )
-    parser.add_argument("-t", "--template", type=Path, help="HTML template with {%% block NAME %%} placeholders")
+    parser.add_argument(
+        "-t", "--template", type=Path,
+        help="HTML template with {%% block NAME %%} and {%% title %%} markers",
+    )
     parser.add_argument("-o", "--output", type=Path, help="HTML file (default: stdout)")
     args = parser.parse_intermixed_args()
 
