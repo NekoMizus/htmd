@@ -169,6 +169,32 @@ Save the original before editing it.
 </ul>
 ```
 
+### Div containers
+
+Start with `::: div` on its own line and close with `:::`. The contents render as Markdown. Add optional IDs and classes on the line above the opening fence.
+
+```markdown
+{#setup .note}
+::: div
+### Before you begin
+
+- Save a **backup**.
+- Check the file path.
+:::
+```
+
+```html
+<div id="setup" class="note">
+<h3>Before you begin</h3>
+<ul>
+<li>Save a <strong>backup</strong>.</li>
+<li>Check the file path.</li>
+</ul>
+</div>
+```
+
+Use longer fences around nested divs or examples that contain a line of colons. For example, use `:::: div` and `::::` around an inner div with three-colon fences.
+
 ### Inline elements
 
 Place the braces directly after a link, image, or inline code span. Wrap other text in square brackets to render it as a `<span>` with attributes.

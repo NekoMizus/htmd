@@ -126,6 +126,17 @@ Run the setup commands in order.
 [Jump to installation](#install){.jump-link}
 ```
 
+Wrap multiple Markdown blocks in an HTML `<div>` with `::: div` and `:::`. Put attributes on the line above the opening fence.
+
+```markdown
+{#setup .note}
+::: div
+### Before you begin
+
+Save a **backup** of your files.
+:::
+```
+
 See the [Markdown style guide](STYLE_GUIDE.md) for more syntax examples. The [included template](style-guide.template.html) shows how to add styling and section navigation to a layout.
 
 ## License

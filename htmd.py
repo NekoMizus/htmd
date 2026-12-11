@@ -211,12 +211,20 @@ def main():
 
     try:
         from markdown_it import MarkdownIt
+        from markdown_it.renderer import RendererHTML
         from mdit_py_plugins.attrs import attrs_block_plugin, attrs_plugin
+        from mdit_py_plugins.container import container_plugin
 
         markdown = MarkdownIt("commonmark", {"html": False})
         allowed_attributes = ("id", "class")
         markdown.use(attrs_block_plugin, allowed=allowed_attributes)
         markdown.use(attrs_plugin, allowed=allowed_attributes, spans=True)
+        markdown.use(
+            container_plugin,
+            "div",
+            validate=lambda params, _markup: params.strip() == "div",
+            render=RendererHTML.renderToken,
+        )
         markdown.core.ruler.before("inline", "heading_attributes", heading_attributes)
         if args.template is None:
             _, body = read_document(args.inputs[0] if args.inputs else "-")
